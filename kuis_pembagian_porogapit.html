@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pembagian Porogapit - Ratusan & Ribuan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #faf5ff 100%);
+            min-h: 100vh;
+        }
+        .comic-card {
+            box-shadow: 0 10px 0px 0px rgba(15, 23, 42, 0.15);
+        }
+        .comic-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0px 0px #1e293b;
+        }
+        .comic-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px 0px #1e293b;
+        }
+        .glow-effect {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.4)); }
+            50% { filter: drop-shadow(0 0 16px rgba(34, 197, 94, 0.8)); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 text-slate-800">
+
+    <!-- Audio FX Synthesizer -->
+    <script>
+        const SoundFX = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            toggleSound() {
+                this.enabled = !this.enabled;
+                const btn = document.getElementById('sound-toggle-btn');
+                if (btn) {
+                    btn.innerHTML = this.enabled 
+                        ? '<i class="fa-solid fa-volume-high"></i>' 
+                        : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+                }
+            },
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, this.ctx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.05);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.06);
+            },
+            playSuccess() {
+                if (!this.enabled) return;
+                this.init();
+                let now = this.ctx.currentTime;
+                let notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    let osc = this.ctx.createOscillator();
+                    let gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                    gain.gain.setValueAtTime(0.1, now + idx * 0.06);
+                    gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.06 + 0.12);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.14);
+                });
+            },
+            playWrong() {
+                if (!this.enabled) return;
+                this.init();
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, this.ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(110, this.ctx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.26);
+            }
+        };
+    </script>
+
+    <!-- Main Container -->
+    <div class="max-w-xl w-full mx-auto my-auto">
+        
+        <header class="flex items-center justify-between mb-4 bg-white/80 backdrop-blur-md p-4 rounded-3xl border-2 border-slate-900 comic-card">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl animate-bounce">🧮</span>
+                <div>
+                    <h1 class="text-xl font-black text-slate-900 leading-tight">POROGAPIT PINTAR</h1>
+                    <p class="text-xs font-bold text-emerald-600">Latihan Pembagian Tanpa Batas</p>
+                </div>
+            </div>
+
+            <button id="sound-toggle-btn" onclick="SoundFX.toggleSound()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 rounded-2xl flex items-center justify-center text-slate-800 text-base font-bold transition-all" title="Toggle Sound">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+        </header>
+
+        <!-- MENU SCREEN -->
+        <div id="menu-screen" class="bg-white rounded-3xl border-4 border-slate-900 p-6 comic-card space-y-6 animate-pop">
+            <div class="text-center space-y-2">
+                <span class="px-3 py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-xs font-black uppercase tracking-wider">Pilih Kategori</span>
+                <h2 class="text-2xl font-black text-slate-900">Uji Ketangkasan Pembagianmu!</h2>
+                <p class="text-xs text-slate-500 font-bold max-w-sm mx-auto">Soal dibuat secara acak & otomatis. Dilengkapi pembahasan Porogapit di setiap jawaban!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Category 1: Ratusan -->
+                <button onclick="startQuiz('hundreds')" class="comic-btn bg-emerald-100 hover:bg-emerald-200 border-2 border-slate-900 rounded-2xl p-4 text-left flex flex-col justify-between space-y-2 group">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl">💯</span>
+                        <span class="text-[10px] font-black bg-emerald-500 text-white px-2 py-0.5 rounded-full uppercase">Mudah</span>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-base text-slate-900 group-hover:text-emerald-800">1. Ratusan</h3>
+                        <p class="text-xs text-slate-600 font-semibold">Angka 100 - 999 dibagi 2 s/d 12</p>
+                    </div>
+                </button>
+
+                <!-- Category 2: Ribuan -->
+                <button onclick="startQuiz('thousands')" class="comic-btn bg-sky-100 hover:bg-sky-200 border-2 border-slate-900 rounded-2xl p-4 text-left flex flex-col justify-between space-y-2 group">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl">🚀</span>
+                        <span class="text-[10px] font-black bg-sky-500 text-white px-2 py-0.5 rounded-full uppercase">Tantangan</span>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-base text-slate-900 group-hover:text-sky-800">2. Ribuan</h3>
+                        <p class="text-xs text-slate-600 font-semibold">Angka 1.000 - 9.999 dibagi 2 s/d 25</p>
+                    </div>
+                </button>
+
+                <!-- Category 3: Dengan 0 (Jebakan) -->
+                <button onclick="startQuiz('zero_trap')" class="comic-btn bg-amber-100 hover:bg-amber-200 border-2 border-slate-900 rounded-2xl p-4 text-left flex flex-col justify-between space-y-2 group">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl">⭕</span>
+                        <span class="text-[10px] font-black bg-amber-500 text-white px-2 py-0.5 rounded-full uppercase">Jebakan</span>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-base text-slate-900 group-hover:text-amber-900">3. Dengan 0</h3>
+                        <p class="text-xs text-slate-600 font-semibold">Hasil ada nol di tengah (Misal $4.120 \div 4$)</p>
+                    </div>
+                </button>
+
+                <!-- Category 4: Campuran -->
+                <button onclick="startQuiz('mixed')" class="comic-btn bg-purple-100 hover:bg-purple-200 border-2 border-slate-900 rounded-2xl p-4 text-left flex flex-col justify-between space-y-2 group">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl">🎲</span>
+                        <span class="text-[10px] font-black bg-purple-500 text-white px-2 py-0.5 rounded-full uppercase">Acak</span>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-base text-slate-900 group-hover:text-purple-800">4. Campuran</h3>
+                        <p class="text-xs text-slate-600 font-semibold">Kombinasi acak dari semua tingkat!</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="bg-slate-50 border-2 border-slate-900 rounded-2xl p-3 flex justify-around items-center text-center">
+                <div>
+                    <span class="text-[10px] font-extrabold text-slate-400 block uppercase">Skor Tertinggi</span>
+                    <span id="best-score" class="font-black text-slate-800 text-lg">0 XP</span>
+                </div>
+                <div class="h-8 w-[2px] bg-slate-200"></div>
+                <div>
+                    <span class="text-[10px] font-extrabold text-slate-400 block uppercase">Rekor Beruntun</span>
+                    <span id="best-streak" class="font-black text-amber-500 text-lg">🔥 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="hidden bg-white rounded-3xl border-4 border-slate-900 p-5 sm:p-6 comic-card space-y-5 animate-pop">
+            
+            <!-- Header Status inside Quiz -->
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+                <span id="category-badge" class="px-3 py-1 bg-emerald-100 border border-slate-900 text-emerald-950 rounded-xl text-xs font-black uppercase">
+                    💯 Ratusan
+                </span>
+                
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 text-amber-500 font-black text-sm">
+                        <span>🔥</span>
+                        <span id="streak-counter">0</span>
+                    </div>
+                    <div class="flex items-center gap-1 text-emerald-600 font-black text-sm bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span id="score-counter">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math Question Box -->
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-4 border-slate-900 rounded-3xl p-6 text-center comic-card relative overflow-hidden">
+                <span class="text-[10px] font-black text-emerald-800 uppercase tracking-widest bg-emerald-200 px-3 py-1 rounded-full border border-slate-900 mb-3 inline-block">Berapakah Hasil Dari?</span>
+                <div class="flex items-center justify-center gap-2 sm:gap-4 text-3xl sm:text-5xl font-black text-slate-900 tracking-wider my-2">
+                    <span id="q-dividend" class="text-emerald-700">0</span>
+                    <span class="text-slate-400">÷</span>
+                    <span id="q-divisor" class="text-indigo-600">0</span>
+                    <span class="text-slate-400">=</span>
+                    <span class="text-amber-500 glow-effect">?</span>
+                </div>
+            </div>
+
+            <!-- 4 Options Grid -->
+            <div id="options-container" class="grid grid-cols-2 gap-3">
+                <!-- Dynamically generated buttons -->
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="explanation-area" class="hidden space-y-3 animate-pop">
+                <div id="feedback-alert" class="p-3.5 rounded-2xl border-2 border-slate-900 text-center font-black text-sm flex items-center justify-center gap-2">
+                    <!-- Feedback text -->
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="flex gap-3 pt-2">
+                <button onclick="requestExit()" class="comic-btn px-5 py-3 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 rounded-2xl font-black text-xs text-slate-700">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Menu
+                </button>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden flex-1 comic-btn py-3 bg-emerald-400 hover:bg-emerald-500 border-2 border-slate-900 rounded-2xl font-black text-sm text-slate-900 flex items-center justify-center gap-2">
+                    Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CUSTOM EXIT MODAL -->
+    <div id="exit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-slate-900 p-6 max-w-sm w-full comic-card space-y-4 text-center animate-pop">
+            <span class="text-4xl">🛑</span>
+            <h3 class="text-xl font-black text-slate-900">Keluar dari Kuis?</h3>
+            <p class="text-xs font-semibold text-slate-600">Skor dan rentetan jawaban saat ini akan disimpan ke rekor terbaikmu.</p>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeExitModal()" class="flex-1 comic-btn py-2.5 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 rounded-xl font-black text-xs text-slate-800">
+                    Batal
+                </button>
+                <button onclick="confirmExit()" class="flex-1 comic-btn py-2.5 bg-rose-500 hover:bg-rose-600 border-2 border-slate-900 rounded-xl font-black text-xs text-white">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs font-bold text-slate-500 mt-6">
+        Akademi Porogapit Pintar • Matematika SD & SMP
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let currentMode = 'hundreds';
+        let currentQuestion = {};
+        let score = 0;
+        let streak = 0;
+        let bestScore = localStorage.getItem('porogapit_best_score') || 0;
+        let bestStreak = localStorage.getItem('porogapit_best_streak') || 0;
+        let isSolved = false;
+
+        // DOM elements
+        const menuScreen = document.getElementById('menu-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const scoreCounter = document.getElementById('score-counter');
+        const streakCounter = document.getElementById('streak-counter');
+        const bestScoreEl = document.getElementById('best-score');
+        const bestStreakEl = document.getElementById('best-streak');
+        const categoryBadge = document.getElementById('category-badge');
+        const explanationArea = document.getElementById('explanation-area');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Initialize display
+        updateStatsDisplay();
+
+        function updateStatsDisplay() {
+            bestScoreEl.textContent = `${bestScore} XP`;
+            bestStreakEl.textContent = `🔥 ${bestStreak}`;
+        }
+
+        function startQuiz(mode) {
+            SoundFX.playClick();
+            currentMode = mode;
+            score = 0;
+            streak = 0;
+            scoreCounter.textContent = score;
+            streakCounter.textContent = streak;
+
+            menuScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            const badgeLabels = {
+                'hundreds': '💯 Ratusan',
+                'thousands': '🚀 Ribuan',
+                'zero_trap': '⭕ Jebakan 0',
+                'mixed': '🎲 Campuran'
+            };
+            categoryBadge.textContent = badgeLabels[mode] || '💯 Pembagian';
+
+            nextQuestion();
+        }
+
+        // Generator Soal Pembagian
+        function generateQuestion() {
+            let activeMode = currentMode;
+            if (activeMode === 'mixed') {
+                const modes = ['hundreds', 'thousands', 'zero_trap'];
+                activeMode = modes[Math.floor(Math.random() * modes.length)];
+            }
+
+            let divisor, quotient, dividend;
+
+            if (activeMode === 'hundreds') {
+                // Divisor 3-12, Quotient 12-85 -> Dividend ~100-999
+                divisor = Math.floor(Math.random() * 10) + 3; // 3 to 12
+                quotient = Math.floor(Math.random() * 74) + 12; // 12 to 85
+                dividend = divisor * quotient;
+            } else if (activeMode === 'thousands') {
+                // Divisor 4-25, Quotient 110-380 -> Dividend ~1000-9500
+                divisor = Math.floor(Math.random() * 22) + 4; // 4 to 25
+                quotient = Math.floor(Math.random() * 270) + 110; // 110 to 380
+                dividend = divisor * quotient;
+            } else {
+                // Zero trap mode
+                divisor = Math.floor(Math.random() * 8) + 3; // 3 to 10
+                
+                const zeroPatterns = [
+                    () => (Math.floor(Math.random() * 8) + 1) * 100 + (Math.floor(Math.random() * 8) + 1),
+                    () => (Math.floor(Math.random() * 8) + 1) * 1000 + (Math.floor(Math.random() * 8) + 1) * 10 + (Math.floor(Math.random() * 8) + 1),
+                    () => (Math.floor(Math.random() * 8) + 1) * 1000 + (Math.floor(Math.random() * 8) + 1) * 10
+                ];
+                
+                const pFunc = zeroPatterns[Math.floor(Math.random() * zeroPatterns.length)];
+                quotient = pFunc();
+                dividend = divisor * quotient;
+            }
+
+            // Generate distractors (pilihan jawaban salah)
+            let options = new Set();
+            options.add(quotient);
+
+            if (activeMode === 'zero_trap' || quotient.toString().includes('0')) {
+                let qStr = quotient.toString();
+                let noZero = parseInt(qStr.replace(/0/g, ''));
+                if (noZero > 0 && noZero !== quotient) options.add(noZero);
+            }
+
+            while (options.size < 4) {
+                let offset = (Math.floor(Math.random() * 9) + 1) * (Math.random() < 0.5 ? 1 : -1);
+                let wrong = quotient + offset;
+                if (wrong > 0 && wrong !== quotient) {
+                    options.add(wrong);
+                }
+            }
+
+            const optionsArr = Array.from(options).sort(() => Math.random() - 0.5);
+
+            return {
+                dividend,
+                divisor,
+                answer: quotient,
+                options: optionsArr
+            };
+        }
+
+        function loadQuestionUI(q) {
+            isSolved = false;
+            currentQuestion = q;
+
+            document.getElementById('q-dividend').textContent = q.dividend.toLocaleString('id-ID');
+            document.getElementById('q-divisor').textContent = q.divisor;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn comic-btn p-4 bg-white hover:bg-violet-50 border-2 border-slate-900 rounded-2xl font-black text-slate-800 text-lg sm:text-xl text-center transition-all";
+                btn.textContent = opt.toLocaleString('id-ID');
+                btn.onclick = () => checkAnswer(opt, btn);
+                container.appendChild(btn);
+            });
+
+            explanationArea.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+        }
+
+        function checkAnswer(selected, btn) {
+            if (isSolved || btn.disabled) return;
+
+            const alertBox = document.getElementById('feedback-alert');
+            explanationArea.classList.remove('hidden');
+
+            if (selected === currentQuestion.answer) {
+                isSolved = true;
+                SoundFX.playSuccess();
+                score += 10;
+                streak += 1;
+                if (score > bestScore) {
+                    bestScore = score;
+                    localStorage.setItem('porogapit_best_score', bestScore);
+                }
+                if (streak > bestStreak) {
+                    bestStreak = streak;
+                    localStorage.setItem('porogapit_best_streak', bestStreak);
+                }
+                updateStatsDisplay();
+
+                scoreCounter.textContent = score;
+                streakCounter.textContent = streak;
+
+                // Disable all option buttons
+                const allButtons = document.querySelectorAll('.option-btn');
+                allButtons.forEach(b => {
+                    b.disabled = true;
+                    b.classList.add('opacity-70', 'cursor-not-allowed');
+                });
+
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                btn.className = "option-btn comic-btn p-4 bg-emerald-400 border-2 border-slate-900 rounded-2xl font-black text-slate-900 text-lg sm:text-xl text-center";
+
+                alertBox.className = "p-3.5 rounded-2xl border-2 border-slate-900 text-center font-black text-sm bg-emerald-100 text-emerald-950 flex items-center justify-center gap-2";
+                alertBox.innerHTML = `<span>🎉</span> <span>HEBAT! Jawaban Tepat Sekali (+10 XP)</span>`;
+
+                nextBtn.classList.remove('hidden');
+            } else {
+                SoundFX.playWrong();
+                streak = 0;
+                streakCounter.textContent = streak;
+
+                btn.disabled = true;
+                btn.className = "option-btn comic-btn p-4 bg-rose-400 border-2 border-slate-900 rounded-2xl font-black text-white text-lg sm:text-xl text-center opacity-60 cursor-not-allowed";
+
+                alertBox.className = "p-3.5 rounded-2xl border-2 border-slate-900 text-center font-black text-sm bg-rose-100 text-rose-950 flex items-center justify-center gap-2";
+                alertBox.innerHTML = `<span>❌</span> <span>Kurang tepat! Coba pilih jawaban lain.</span>`;
+
+                nextBtn.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            SoundFX.playClick();
+            const q = generateQuestion();
+            loadQuestionUI(q);
+        }
+
+        function requestExit() {
+            SoundFX.playClick();
+            document.getElementById('exit-modal').classList.remove('hidden');
+        }
+
+        function closeExitModal() {
+            SoundFX.playClick();
+            document.getElementById('exit-modal').classList.add('hidden');
+        }
+
+        function confirmExit() {
+            SoundFX.playClick();
+            closeExitModal();
+            quizScreen.classList.add('hidden');
+            menuScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
