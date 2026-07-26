@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Pembagian Bersusun (Porogapit) - SMP</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f6ff',
+                            100: '#e0edff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .porogapit-board {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-brand-500/20">
+                    ÷
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg sm:text-xl bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent">PorogapitMaster</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded-full">Edisi SMP</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600">
+                <a href="#formula" class="hover:text-brand-600 transition">Metode BAKAKU</a>
+                <a href="#tricks" class="hover:text-brand-600 transition">Trik Puluhan</a>
+                <a href="#simulator" class="hover:text-brand-600 transition">Simulasi Interaktif</a>
+                <a href="#quiz" class="hover:text-brand-600 transition">Latihan Soal</a>
+            </nav>
+            <a href="#simulator" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold transition shadow-sm flex items-center gap-2">
+                <i class="fa-solid fa-play text-xs"></i> Coba Simulator
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-b from-indigo-900 via-slate-900 to-slate-900 text-white py-12 md:py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-medium mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-bolt text-yellow-400"></i> Rahasia Matematika Cepat & Logis
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+                    Bisa Pembagian Bersusun Tanpa Pusing & Tanpa Hafalan Rumit!
+                </h1>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                    Khusus anak SMP yang sering bingung membagi angka belasan atau puluhan. Kuasai rumus mantra <strong>BAKAKU</strong> (Bagi, Kali, Kurang, Turun) dan Trik "Tutup Satuan" agar langsung paham selamanya!
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#formula" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl transition shadow-lg shadow-brand-600/30 flex items-center gap-2">
+                        Pelajari Mantra BAKAKU <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#tricks" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition">
+                        Trik Pembagi Puluhan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- Section 1: Rumus Mantra BAKAKU -->
+        <section id="formula" class="scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                    1. Mantra Wajib: Metode <span class="text-brand-600">BAKAKU</span>
+                </h2>
+                <p class="text-slate-600">
+                    Setiap langkah dalam pembagian bersusun selalu mengulang 4 tahapan sederhana ini dalam pola melingkar!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1: BA -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-black text-xl mb-4 group-hover:scale-110 transition">
+                        1
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Langkah Pertama</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">BA (Bagi)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Bagi angka yang diambil dari dalam rumah dengan angka pembagi di luar. Tulis hasilnya di <strong>ATAS</strong>.
+                    </p>
+                </div>
+
+                <!-- Step 2: KA -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-black text-xl mb-4 group-hover:scale-110 transition">
+                        2
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Langkah Kedua</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">KA (Kali)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kalikan hasil di atas dengan angka pembagi luar. Tulis hasilnya di <strong>BAWAH</strong>.
+                    </p>
+                </div>
+
+                <!-- Step 3: KU -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-black text-xl mb-4 group-hover:scale-110 transition">
+                        3
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Langkah Ketiga</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">KU (Kurang)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kurangkan angka di dalam dengan angka perkalian tadi. Tulis sisa pengurangannya di bawah.
+                    </p>
+                </div>
+
+                <!-- Step 4: TURUN -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center font-black text-xl mb-4 group-hover:scale-110 transition">
+                        4
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Langkah Keempat</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">TURUNKAN</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Turunkan <strong>1 digit berikutnya</strong> dari angka awal. Ulangi siklus kembali ke langkah 1 (BA)!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Trik Pembagi Puluhan (Rahasia Tercepat) -->
+        <section id="tricks" class="scroll-mt-20">
+            <div class="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="max-w-3xl mb-8">
+                    <span class="px-3 py-1 bg-brand-500/30 text-brand-300 text-xs font-bold rounded-full border border-brand-400/30">
+                        RAHASIA SISWA SMP
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mt-3 mb-4">
+                        2. Trik Cepat Pembagi Puluhan: <br><span class="text-yellow-400">Metode "Tutup Satuan" & Tabel Bayangan</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Mengapa membagi angka seperti <code class="bg-slate-800 text-yellow-300 px-2 py-0.5 rounded">864 ÷ 24</code> terasa tebal dan membingungkan? Karena anak-anak mencoba menebak angka perkalian 24 sekaligus! Gunakan 2 strategi pintar ini:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Trick 1 -->
+                    <div class="bg-slate-800/80 backdrop-blur border border-slate-700/80 p-6 rounded-2xl">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-yellow-400 text-slate-900 font-bold flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-eye-slash"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Trik 1: Tutup Angka Satuan (Estimasi Cepat)</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Misal kamu hendak membagi <strong>86 ÷ 24</strong>:
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                                <span><strong>Sembunyikan angka paling belakang:</strong> Tutup angka <span class="text-yellow-300 font-bold">6</span> dari 86, dan tutup angka <span class="text-yellow-300 font-bold">4</span> dari 24.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                                <span>Sekarang tebak simpelnya: <strong>8 ÷ 2 = 4</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                                <span>Coba cek <span class="text-yellow-300 font-bold">24 × 4 = 96</span> (Kebesaran!). Berarti ganti ke <span class="text-yellow-300 font-bold">3</span>! (<span class="text-emerald-400 font-bold">24 × 3 = 72</span>). PAS!</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Trick 2 -->
+                    <div class="bg-slate-800/80 backdrop-blur border border-slate-700/80 p-6 rounded-2xl">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-500 text-white font-bold flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Trik 2: Bikin "Orak-Arik Mini" Perkalian</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Sebelum menghitung, luangkan 10 detik untuk menulis perkalian pembagi dari x1 sampai x5 di pojok kertas buram:
+                        </p>
+                        <div class="bg-slate-900 p-4 rounded-xl font-mono text-xs text-brand-300 grid grid-cols-2 gap-2 border border-slate-700">
+                            <div>24 × 1 = 24</div>
+                            <div>24 × 2 = 48</div>
+                            <div>24 × 3 = 72</div>
+                            <div>24 × 4 = 96</div>
+                            <div>24 × 5 = 120</div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3">
+                            <i class="fa-solid fa-lightbulb text-yellow-400"></i> Begitu orak-arik siap, proses porogapit jadi <strong>3x lebih cepat</strong> tanpa perlu menebak-nebak lagi!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Helper Tool: Mini Generator -->
+                <div class="mt-8 pt-8 border-t border-slate-700">
+                    <h4 class="text-lg font-bold mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-brand-400"></i> Alat Generator Perkalian Pembagi (Coba di Sini)
+                    </h4>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="text-sm text-slate-300">Masukkan Pembagi Puluhan:</label>
+                        <input type="number" id="helperDivisorInput" value="28" min="2" max="99" class="w-24 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white font-bold text-center focus:outline-none focus:border-brand-500">
+                        <button onclick="generateHelperTable()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-sm font-bold transition">
+                            Buat Tabel Orak-Arik
+                        </button>
+                    </div>
+                    <div id="helperTableResult" class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+                        <!-- JS injected table badges -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Simulator Interaktif Porogapit -->
+        <section id="simulator" class="scroll-mt-20">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xl">
+                <div class="max-w-3xl mb-8">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">
+                        Eksperimen Interaktif
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                        3. Visualizer & Simulator Porogapit Langkah demi Langkah
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Masukkan angka yang ingin kamu bagi. Tekan tombol <strong>"Langkah Selanjutnya"</strong> untuk melihat pergerakan angka secara visual lengkap dengan penjelasannya.
+                    </p>
+                </div>
+
+                <!-- Controls Form -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
+                                Angka Yang Dibagi (Dividend)
+                            </label>
+                            <input type="number" id="simDividend" value="948" min="10" max="99999" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-bold text-lg text-slate-800 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
+                                Pembagi (Divisor)
+                            </label>
+                            <input type="number" id="simDivisor" value="12" min="2" max="99" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-bold text-lg text-slate-800 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <button onclick="startSimulation()" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition shadow-md shadow-brand-500/20 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i> Mulai Pembagian
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
+                        <span>Contoh cepat:</span>
+                        <button onclick="setExample(948, 4)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-md hover:bg-slate-100 transition">948 ÷ 4 (Satuan)</button>
+                        <button onclick="setExample(864, 24)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-md hover:bg-slate-100 transition">864 ÷ 24 (Puluhan)</button>
+                        <button onclick="setExample(738, 18)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-md hover:bg-slate-100 transition">738 ÷ 18</button>
+                        <button onclick="setExample(618, 6)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-md hover:bg-slate-100 transition">618 ÷ 6 (Jebakan Angka 0)</button>
+                    </div>
+                </div>
+
+                <!-- Simulation Display Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Interactive Porogapit Board -->
+                    <div class="lg:col-span-6 bg-slate-900 rounded-2xl p-6 text-white min-h-[380px] flex flex-col justify-between shadow-inner">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <span class="text-xs font-semibold text-slate-400">Papan Porogapit Digital</span>
+                                <span id="stepCounter" class="text-xs font-mono font-bold bg-brand-500/20 text-brand-300 px-2.5 py-1 rounded-full border border-brand-500/30">
+                                    Langkah 0 dari 0
+                                </span>
+                            </div>
+
+                            <!-- Dynamic Division Visual Canvas -->
+                            <div class="porogapit-board text-2xl sm:text-3xl font-mono overflow-x-auto py-4 px-2" id="porogapitCanvas">
+                                <!-- Steps rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+                            <button onclick="prevStep()" id="btnPrev" disabled class="px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 text-sm font-semibold rounded-lg transition">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Mundur
+                            </button>
+                            <button onclick="nextStep()" id="btnNext" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg transition shadow-lg shadow-emerald-600/20 flex items-center gap-1">
+                                Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Step Explanation Panel -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6">
+                            <div class="flex items-center gap-3 text-indigo-900 font-bold text-lg mb-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-comment-dots"></i>
+                                </div>
+                                <span id="explanationTitle">Penjelasan Langkah</span>
+                            </div>
+                            <div id="explanationBody" class="text-slate-700 text-sm leading-relaxed space-y-2">
+                                Klik tombol <strong>"Mulai Pembagian"</strong> untuk memulai visualisasi.
+                            </div>
+                        </div>
+
+                        <div id="trickCard" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 text-amber-900 text-xs sm:text-sm">
+                            <div class="font-bold flex items-center gap-2 mb-1 text-amber-800">
+                                <i class="fa-solid fa-lightbulb text-amber-600"></i> Tips Penting Langkah Ini:
+                            </div>
+                            <p id="trickText">Gunakan tips yang sesuai pada setiap tahapan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Cebakan & Kesalahan Umum -->
+        <section class="scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                    4. Waspadai "Jebakan Angka Nol" di Tengah!
+                </h2>
+                <p class="text-slate-600">
+                    Ini adalah kesalahan nomor 1 yang paling sering membuat nilai anak SMP turun pada soal pembagian bersusun.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Bad Example -->
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-6 relative">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-200 text-rose-800 text-xs font-extrabold rounded-full mb-4">
+                        <i class="fa-solid fa-xmark"></i> Salah Umum (FATAL)
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Soal: 618 ÷ 6</h3>
+                    <p class="text-sm text-slate-700 mb-4">
+                        Siswa membagi 6 ÷ 6 = 1. Lalu menurunkan angka 1. Karena 1 tidak bisa dibagi 6, siswa <strong>langsung turunkan 8</strong> tanpa menulis angka 0 terlebih dahulu di atas!
+                    </p>
+                    <div class="bg-white p-4 rounded-xl border border-rose-200 font-mono text-center text-rose-600 font-bold text-xl">
+                        Hasil Salah: 13 (TETEEET!)
+                    </div>
+                    <p class="text-xs text-rose-700 mt-2">
+                        *Cek logika: 13 × 6 = 78, sangat jauh dari 618!
+                    </p>
+                </div>
+
+                <!-- Good Example -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 relative">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-200 text-emerald-800 text-xs font-extrabold rounded-full mb-4">
+                        <i class="fa-solid fa-check"></i> Cara Benar
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Aturan Emas Porogapit:</h3>
+                    <p class="text-sm text-slate-700 mb-4">
+                        Setiap kali kamu memunculkan/menurunkan 1 angka, kamu <strong>WAJIB</strong> melakukan tahap BA (Bagi). Jika angka terlalu kecil, hasil baginya adalah <strong class="text-emerald-700">0</strong>!
+                    </p>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-200 font-mono text-center text-emerald-600 font-bold text-xl">
+                        Hasil Benar: 103 (BENAR!)
+                    </div>
+                    <p class="text-xs text-emerald-700 mt-2">
+                        *Cek logika: 103 × 6 = 618 (Sempurna!).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Latihan Soal Interaktif -->
+        <section id="quiz" class="scroll-mt-20">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-lg">
+                <div class="max-w-2xl mx-auto text-center mb-10">
+                    <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-full">
+                        Uji Pemahaman
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                        5. Kuis & Latihan Mandiri SMP
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-2">
+                        Uji pemahamanmu sekarang. Kerjakan di kertas orak-arik lalu masukkan jawabanmu!
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <!-- Question 1 -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Soal 1 (Pembagi Satuan)</span>
+                            <span class="text-xs text-slate-500">Tingkat Mudah</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-800">
+                            Berapakah hasil dari pembagian bersusun 852 ÷ 4?
+                        </p>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <input type="number" id="q1Answer" placeholder="Hasil..." class="px-4 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-brand-500 w-36">
+                            <button onclick="checkQuiz(1, 213)" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl transition">
+                                Periksa Jawaban
+                            </button>
+                        </div>
+                        <div id="q1Feedback" class="hidden text-sm p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Soal 2 (Pembagi Puluhan)</span>
+                            <span class="text-xs text-slate-500">Tingkat Sedang</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-800">
+                            Berapakah hasil dari 1.560 ÷ 24?
+                        </p>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <input type="number" id="q2Answer" placeholder="Hasil..." class="px-4 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-brand-500 w-36">
+                            <button onclick="checkQuiz(2, 65)" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl transition">
+                                Periksa Jawaban
+                            </button>
+                        </div>
+                        <div id="q2Feedback" class="hidden text-sm p-3 rounded-xl"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Soal 3 (Jebakan Angka Nol)</span>
+                            <span class="text-xs text-slate-500">Tingkat Kritis</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-800">
+                            Berapakah hasil dari 927 ÷ 9?
+                        </p>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <input type="number" id="q3Answer" placeholder="Hasil..." class="px-4 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 font-bold focus:outline-none focus:ring-2 focus:ring-brand-500 w-36">
+                            <button onclick="checkQuiz(3, 103)" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl transition">
+                                Periksa Jawaban
+                            </button>
+                        </div>
+                        <div id="q3Feedback" class="hidden text-sm p-3 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p class="font-medium text-slate-300 mb-2">Panduan Pembagian Bersusun (Porogapit) Interaktif untuk SMP</p>
+            <p class="text-xs text-slate-500">Dirancang khusus untuk membantu siswa belajar matematika secara instinktif, logis, dan bebas pusing.</p>
+        </div>
+    </footer>
+
+    <script>
+        // State variables for Simulator
+        let currentDividend = 948;
+        let currentDivisor = 12;
+        let simSteps = [];
+        let currentStepIndex = 0;
+
+        // Initialize on load
+        window.onload = function() {
+            generateHelperTable();
+            startSimulation();
+        };
+
+        // Helper Table Generator
+        function generateHelperTable() {
+            const divVal = parseInt(document.getElementById('helperDivisorInput').value) || 24;
+            const container = document.getElementById('helperTableResult');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= 9; i++) {
+                const res = divVal * i;
+                const badge = document.createElement('div');
+                badge.className = 'bg-slate-800 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg';
+                badge.innerHTML = `<span class="text-brand-400">${divVal} × ${i}</span> = <span class="font-bold text-white">${res}</span>`;
+                container.appendChild(badge);
+            }
+        }
+
+        // Quick set example
+        function setExample(d, v) {
+            document.getElementById('simDividend').value = d;
+            document.getElementById('simDivisor').value = v;
+            startSimulation();
+        }
+
+        // Algorithm to pre-calculate division steps for step-by-step display
+        function calculateDivisionSteps(dividend, divisor) {
+            const steps = [];
+            const strDividend = dividend.toString();
+            let currentQuotient = "";
+            let currentPartial = 0;
+            let displayRows = []; // { type: 'subtract'|'result'|'bringdown', value: string, indent: number }
+
+            // Step 0: Initial setup
+            steps.push({
+                quotient: "",
+                partial: 0,
+                explanationTitle: "Persiapan Awal",
+                explanationBody: `Tulis angka <strong>${dividend}</strong> di dalam kurung/rumah porogapit, dan angka pembagi <strong>${divisor}</strong> di sebelah luar.`,
+                trick: "Siapkan orak-arik perkalian kecil untuk pembagi di kertas buram jika perlu.",
+                rows: []
+            });
+
+            let idx = 0;
+            let workingNum = 0;
+
+            while (idx < strDividend.length) {
+                let digit = strDividend[idx];
+                workingNum = workingNum * 10 + parseInt(digit);
+
+                if (workingNum < divisor && currentQuotient === "") {
+                    // First digits combination if smaller than divisor
+                    idx++;
+                    continue;
+                }
+
+                // Stage 1: Divide (BA)
+                let qDigit = Math.floor(workingNum / divisor);
+                let mult = qDigit * divisor;
+                let remainder = workingNum - mult;
+
+                currentQuotient += qDigit.toString();
+
+                let stepRows = [...displayRows];
+                
+                // Add multiplication row
+                stepRows.push({
+                    type: 'mult',
+                    val: mult,
+                    working: workingNum,
+                    pos: idx
+                });
+
+                steps.push({
+                    quotient: currentQuotient,
+                    partial: workingNum,
+                    qDigit: qDigit,
+                    mult: mult,
+                    remainder: remainder,
+                    explanationTitle: `Langkah: Bagi & Kali (${workingNum} ÷ ${divisor})`,
+                    explanationBody: `
+                        1. <strong>BA (Bagi):</strong> Berapa ${divisor} yang mendekati ${workingNum}? Jawabannya <strong>${qDigit}</strong> (karena ${divisor} × ${qDigit} = ${mult}). Tulis <span class="text-emerald-400 font-bold">${qDigit}</span> di Atas.<br>
+                        2. <strong>KA (Kali):</strong> Kalikan ${qDigit} × ${divisor} = <strong>${mult}</strong>. Tulis di bawah ${workingNum}.
+                    `,
+                    trick: `Jika bingung tebakan ${workingNum} ÷ ${divisor}, gunakan trik tutup angka satuan belakang!`,
+                    rows: JSON.parse(JSON.stringify(stepRows))
+                });
+
+                // Add remainder row after subtraction
+                stepRows.push({
+                    type: 'sub',
+                    val: remainder,
+                    pos: idx
+                });
+
+                displayRows = JSON.parse(JSON.stringify(stepRows));
+
+                // Check if next digit exists to bring down (TURUN)
+                idx++;
+                if (idx < strDividend.length) {
+                    let nextDigit = strDividend[idx];
+                    steps.push({
+                        quotient: currentQuotient,
+                        partial: remainder,
+                        explanationTitle: `Langkah: Kurangkan & Turunkan Angka`,
+                        explanationBody: `
+                            3. <strong>KU (Kurang):</strong> ${workingNum} - ${mult} = <strong>${remainder}</strong>.<br>
+                            4. <strong>TURUNKAN:</strong> Turunkan 1 digit berikutnya (<span class="text-yellow-400 font-bold">${nextDigit}</span>) sehingga menjadi <strong>${remainder}${nextDigit}</strong>.
+                        `,
+                        trick: "Ingat! Hanya turunkan 1 digit pada satu waktu.",
+                        rows: JSON.parse(JSON.stringify(displayRows))
+                    });
+                } else {
+                    // Final step
+                    steps.push({
+                        quotient: currentQuotient,
+                        partial: remainder,
+                        explanationTitle: `Selesai!`,
+                        explanationBody: remainder === 0 
+                            ? `<span class="text-emerald-400 font-bold">Pengurangan menghasilkan 0 dan tidak ada angka lagi untuk diturunkan!</span> Hasil akhirnya adalah <strong>${currentQuotient}</strong>.`
+                            : `Hasil pembagian adalah <strong>${currentQuotient}</strong> dengan sisa <strong>${remainder}</strong>.`,
+                        trick: `Cek kebenaran: (${divisor} × ${currentQuotient}) ${remainder > 0 ? '+ ' + remainder : ''} = ${dividend}.`,
+                        rows: JSON.parse(JSON.stringify(displayRows))
+                    });
+                }
+
+                workingNum = remainder;
+            }
+
+            return steps;
+        }
+
+        // Start Simulation controller
+        function startSimulation() {
+            const divInput = parseInt(document.getElementById('simDividend').value);
+            const visInput = parseInt(document.getElementById('simDivisor').value);
+
+            if (isNaN(divInput) || isNaN(visInput) || visInput <= 0 || divInput <= 0) {
+                alert("Masukkan angka bulat positif yang valid.");
+                return;
+            }
+
+            currentDividend = divInput;
+            currentDivisor = visInput;
+            simSteps = calculateDivisionSteps(currentDividend, currentDivisor);
+            currentStepIndex = 0;
+
+            renderStep();
+        }
+
+        // Render Current Step on Visual Canvas
+        function renderStep() {
+            const step = simSteps[currentStepIndex];
+            const canvas = document.getElementById('porogapitCanvas');
+            const stepCounter = document.getElementById('stepCounter');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            stepCounter.innerText = `Langkah ${currentStepIndex} dari ${simSteps.length - 1}`;
+            btnPrev.disabled = (currentStepIndex === 0);
+            btnNext.disabled = (currentStepIndex === simSteps.length - 1);
+
+            // Update explanation text
+            document.getElementById('explanationTitle').innerHTML = step.explanationTitle;
+            document.getElementById('explanationBody').innerHTML = step.explanationBody;
+            
+            const trickCard = document.getElementById('trickCard');
+            if (step.trick) {
+                trickCard.classList.remove('hidden');
+                document.getElementById('trickText').innerHTML = step.trick;
+            } else {
+                trickCard.classList.add('hidden');
+            }
+
+            // Build Porogapit Layout
+            const strDividend = currentDividend.toString();
+            const qStr = step.quotient.padStart(strDividend.length, ' ');
+
+            let html = `
+                <!-- Quotient line -->
+                <div class="text-emerald-400 text-right tracking-widest font-mono" style="width: fit-content; margin-left: auto;">
+                    ${qStr}
+                </div>
+                <!-- Bracket Line -->
+                <div class="border-t-2 border-white flex items-center justify-end font-mono mt-1 pt-1" style="width: fit-content; margin-left: auto;">
+                    <span class="text-slate-400 border-r-2 border-white pr-3 mr-3">${currentDivisor}</span>
+                    <span class="tracking-widest">${strDividend}</span>
+                </div>
+            `;
+
+            // Render intermediate calculation rows
+            if (step.rows && step.rows.length > 0) {
+                html += `<div class="mt-2 space-y-1 font-mono text-right" style="width: fit-content; margin-left: auto;">`;
+                step.rows.forEach((r, idx) => {
+                    const spaces = ' '.repeat(strDividend.length - (r.pos + 1));
+                    if (r.type === 'mult') {
+                        html += `
+                            <div class="text-amber-300 border-b border-slate-600 pb-0.5">
+                                ${r.val}${spaces}<span class="text-xs text-slate-500 font-sans ml-1">-</span>
+                            </div>`;
+                    } else if (r.type === 'sub') {
+                        html += `
+                            <div class="text-white font-bold">
+                                ${r.val}${spaces}
+                            </div>`;
+                    }
+                });
+                html += `</div>`;
+            }
+
+            canvas.innerHTML = html;
+        }
+
+        function nextStep() {
+            if (currentStepIndex < simSteps.length - 1) {
+                currentStepIndex++;
+                renderStep();
+            }
+        }
+
+        function prevStep() {
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                renderStep();
+            }
+        }
+
+        // Quiz Checker Function
+        function checkQuiz(qNum, correctAnswer) {
+            const userAns = parseInt(document.getElementById(`q${qNum}Answer`).value);
+            const feedbackEl = document.getElementById(`q${qNum}Feedback`);
+            
+            feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (userAns === correctAnswer) {
+                feedbackEl.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Luar Biasa! Jawabanmu Tepat (${correctAnswer}).</strong> Kamu sudah menguasai jalurnya!`;
+            } else {
+                feedbackEl.classList.add('bg-rose-100', 'text-rose-800');
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>Hampir tepat!</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>. Coba cek lagi langkah pengurangannya atau penggunaan trik tutup satuan!`;
+            }
+        }
+    </script>
+</body>
+</html>
